@@ -20,6 +20,11 @@
       "governance",
       "voting",
       "web3"
-    ]
+    ],
+    "tagline": "Vote weekly on ZAO direction",
+    "imageUrl": "https://zabal.thezao.com/og",
+    "buttonTitle": "Vote on ZAO",
+    "ogTitle": "ZABAL - Vote on ZAO Direction",
+    "ogDescription": "Weekly community vote on ZAO focus, the ZABAL token, and the whole ZABAL ecosystem."
   }
 }
