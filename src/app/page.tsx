@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ZabalVoteClient } from './_components/ZabalVoteClient';
-import { ZabalNav, ZabalTokenPanel, ZabalEcosystem, ZabalAbout } from './_components/ZabalHub';
+import { ZabalNav, ZabalTokenPanel, ZabalEcosystem, ZabalTestingPlace, ZabalAbout } from './_components/ZabalHub';
 import { LastWeekBanner } from './_components/LastWeekBanner';
 import { ZaoStockHero } from './_components/ZaoStockHero';
 import { LtaePodcastStrip } from './_components/LtaePodcastStrip';
@@ -249,6 +249,7 @@ export default function ZabalPage() {
       <ZabalTokenPanel />
       <ZaoStockHero />
       <ZabalEcosystem />
+      <ZabalTestingPlace />
 
       {/* LTAE live-status strip between ecosystem + spotlight - thin
           bridge between 'all the projects' and 'community moments' */}
