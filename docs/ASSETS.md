@@ -125,10 +125,10 @@ Update `.well-known/farcaster.json` or Farcaster hosted manifest:
 ```json
 {
   "miniapp": {
-    "iconUrl": "https://zabal.art/assets/icon.png",
-    "splashImageUrl": "https://zabal.art/assets/splash.png",
+    "iconUrl": "https://zabal.thezao.com/assets/icon.png",
+    "splashImageUrl": "https://zabal.thezao.com/assets/splash.png",
     "splashBackgroundColor": "#141e27",
-    "heroImageUrl": "https://zabal.art/assets/preview.png"
+    "heroImageUrl": "https://zabal.thezao.com/assets/preview.png"
   }
 }
 ```

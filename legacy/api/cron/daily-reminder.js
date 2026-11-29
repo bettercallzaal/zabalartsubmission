@@ -12,7 +12,7 @@ module.exports = async function handler(req, res) {
 
   try {
     // Call Neynar notification API
-    const response = await fetch(`${process.env.VERCEL_URL || 'https://zabal.art'}/api/send-notification-neynar`, {
+    const response = await fetch(`${process.env.VERCEL_URL || 'https://zabal.thezao.com'}/api/send-notification-neynar`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         title: '🗳️ Time to Vote!',
         body: 'Cast your vote for today\'s ZABAL stream direction. Voting closes soon!',
-        targetUrl: 'https://zabal.art'
+        targetUrl: 'https://zabal.thezao.com'
       })
     });
 

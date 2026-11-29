@@ -64,7 +64,7 @@ Create `/site.webmanifest` with proper Farcaster metadata:
 
 #### 2. Add Frame Metadata to index.html
 ```html
-<meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://zabal.art/icon.png","button":{"title":"🗳️ Vote Now","action":{"type":"launch_frame","name":"ZABAL Voting","url":"https://zabal.art","splashImageUrl":"https://zabal.art/icon.png","splashBackgroundColor":"#000000"}}}' />
+<meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://zabal.thezao.com/icon.png","button":{"title":"🗳️ Vote Now","action":{"type":"launch_frame","name":"ZABAL Voting","url":"https://zabal.thezao.com","splashImageUrl":"https://zabal.thezao.com/icon.png","splashBackgroundColor":"#000000"}}}' />
 ```
 
 #### 3. Upgrade to @farcaster/frame-sdk

@@ -72,7 +72,7 @@ The API endpoints will deploy automatically.
 ### **Step 3: Access Management UI**
 
 ```
-https://zabal.art/custom-leaderboards.html
+https://zabal.thezao.com/custom-leaderboards.html
 ```
 
 ## API Usage Examples

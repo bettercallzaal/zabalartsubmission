@@ -6,14 +6,14 @@ import { ZabalSpotlightClient } from './_components/ZabalSpotlightClient';
 // spotlight surface, not the root /miniapp. (Research Doc 707 P0.)
 const spotlightEmbed = JSON.stringify({
   version: '1',
-  imageUrl: 'https://zabal.art/og',
+  imageUrl: 'https://zabal.thezao.com/og',
   button: {
     title: 'Member Spotlight',
     action: {
       type: 'launch_miniapp',
-      url: 'https://zabal.art/spotlight',
+      url: 'https://zabal.thezao.com/spotlight',
       name: 'ZABAL',
-      splashImageUrl: 'https://zabal.art/splash.png',
+      splashImageUrl: 'https://zabal.thezao.com/splash.png',
       splashBackgroundColor: '#0a0a0a',
     },
   },

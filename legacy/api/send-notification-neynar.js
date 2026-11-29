@@ -28,7 +28,7 @@ module.exports = async function handler(req, res) {
         notification: {
           title: title,
           body: body,
-          target_url: targetUrl || 'https://zabal.art'
+          target_url: targetUrl || 'https://zabal.thezao.com'
         }
       })
     });

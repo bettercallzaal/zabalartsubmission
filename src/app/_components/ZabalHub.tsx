@@ -1,4 +1,4 @@
-// Static hub sections for the ZABAL landing page (zabal.art).
+// Static hub sections for the ZABAL landing page (zabal.thezao.com).
 // Server components - no client JS. Spec: research Doc 708.
 
 import React from 'react';

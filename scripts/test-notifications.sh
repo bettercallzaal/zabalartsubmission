@@ -7,7 +7,7 @@ echo ""
 # Test 1: Webhook endpoint
 echo "📥 Test 1: Testing webhook endpoint..."
 echo "Sending test notification token..."
-curl -X POST https://zabal.art/api/webhook \
+curl -X POST https://zabal.thezao.com/api/webhook \
   -H "Content-Type: application/json" \
   -d '{
     "event": "miniapp_added",
@@ -28,13 +28,13 @@ echo ""
 # Test 2: Send notification endpoint
 echo "📤 Test 2: Testing send notification endpoint..."
 echo "Sending test notification..."
-curl -X POST https://zabal.art/api/send-notification \
+curl -X POST https://zabal.thezao.com/api/send-notification \
   -H "Content-Type: application/json" \
   -d '{
     "notificationId": "test-notification-'$(date +%s)'",
     "title": "🧪 Test Notification",
     "body": "This is a test notification from ZABAL!",
-    "targetUrl": "https://zabal.art"
+    "targetUrl": "https://zabal.thezao.com"
   }'
 
 echo ""
@@ -50,7 +50,7 @@ echo "Note: This requires CRON_SECRET from your .env"
 echo ""
 echo "Run this command manually with your CRON_SECRET:"
 echo ""
-echo 'curl -X POST https://zabal.art/api/cron/daily-reminder \'
+echo 'curl -X POST https://zabal.thezao.com/api/cron/daily-reminder \'
 echo '  -H "Authorization: Bearer YOUR_CRON_SECRET"'
 echo ""
 echo "======================================"

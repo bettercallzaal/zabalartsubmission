@@ -22,7 +22,7 @@
     <meta name="msapplication-config" content="/browserconfig.xml">
     
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://zabal.art/">
+    <link rel="canonical" href="https://zabal.thezao.com/">
     
     <!-- Shared Navigation Styles -->
     <link rel="stylesheet" href="css/shared-navigation.css">
@@ -67,8 +67,8 @@
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="ZABAL Voting Miniapp - Vote on Stream Direction">
     <meta property="og:description" content="Vote daily on ZABAL's direction! Choose Studio, Market, Social, or Battle mode to shape the stream.">
-    <meta property="og:image" content="https://zabal.art/assets/preview.png">
-    <meta property="og:url" content="https://zabal.art/vote.html">
+    <meta property="og:image" content="https://zabal.thezao.com/assets/preview.png">
+    <meta property="og:url" content="https://zabal.thezao.com/vote.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ZABAL Voting Miniapp">
     <meta property="og:locale" content="en_US">
@@ -77,7 +77,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ZABAL Voting Miniapp - Vote on Stream Direction">
     <meta name="twitter:description" content="Vote daily on ZABAL's direction! Choose Studio, Market, Social, or Battle mode to shape the stream.">
-    <meta name="twitter:image" content="https://zabal.art/assets/preview.png">
+    <meta name="twitter:image" content="https://zabal.thezao.com/assets/preview.png">
     <meta name="twitter:site" content="@zabal">
     <meta name="twitter:creator" content="@zabal">
     
@@ -88,7 +88,7 @@
       "@type": "WebApplication",
       "name": "ZABAL Voting Miniapp",
       "description": "Community-driven voting platform for ZABAL's stream direction. Vote daily on Studio, Market, Social, or Battle mode.",
-      "url": "https://zabal.art/vote.html",
+      "url": "https://zabal.thezao.com/vote.html",
       "applicationCategory": "SocialNetworkingApplication",
       "operatingSystem": "Web",
       "browserRequirements": "Requires JavaScript. Works on mobile and desktop.",
@@ -116,7 +116,7 @@
         "@type": "VoteAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://zabal.art",
+          "urlTemplate": "https://zabal.thezao.com",
           "actionPlatform": [
             "http://schema.org/DesktopWebPlatform",
             "http://schema.org/MobileWebPlatform"
@@ -139,12 +139,12 @@
     <!-- Performance and Preconnect Hints -->
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="preconnect" href="https://esm.sh">
-    <link rel="dns-prefetch" href="https://zabal.art">
+    <link rel="dns-prefetch" href="https://zabal.thezao.com">
     
     <!-- Farcaster Mini App Embed Meta Tag -->
-    <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://zabal.art/assets/preview.png","button":{"title":"🗳️ Vote Now","action":{"type":"launch_frame","name":"ZABAL Voting Miniapp","url":"https://zabal.art/vote.html","splashImageUrl":"https://zabal.art/assets/splash.png","splashBackgroundColor":"#141e27"}}}' />
+    <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://zabal.thezao.com/assets/preview.png","button":{"title":"🗳️ Vote Now","action":{"type":"launch_frame","name":"ZABAL Voting Miniapp","url":"https://zabal.thezao.com/vote.html","splashImageUrl":"https://zabal.thezao.com/assets/splash.png","splashBackgroundColor":"#141e27"}}}' />
     <!-- For backward compatibility -->
-    <meta name="fc:frame" content='{"version":"1","imageUrl":"https://zabal.art/assets/preview.png","button":{"title":"🗳️ Vote Now","action":{"type":"launch_frame","name":"ZABAL Voting Miniapp","url":"https://zabal.art/vote.html","splashImageUrl":"https://zabal.art/assets/splash.png","splashBackgroundColor":"#141e27"}}}' />
+    <meta name="fc:frame" content='{"version":"1","imageUrl":"https://zabal.thezao.com/assets/preview.png","button":{"title":"🗳️ Vote Now","action":{"type":"launch_frame","name":"ZABAL Voting Miniapp","url":"https://zabal.thezao.com/vote.html","splashImageUrl":"https://zabal.thezao.com/assets/splash.png","splashBackgroundColor":"#141e27"}}}' />
     
     <script src="https://unpkg.com/@supabase/supabase-js@2.39.0/dist/umd/supabase.js"></script>
     <!-- Farcaster Mini App SDK - CDN version for better compatibility -->
@@ -6215,7 +6215,7 @@ async function loadVotes() {
 
         let currentShareMode = null;
         window.currentVotedModes = []; // Store all voted modes for sharing (global)
-        const MINIAPP_URL = window.appConfig?.MINIAPP_URL || 'https://zabal.art';
+        const MINIAPP_URL = window.appConfig?.MINIAPP_URL || 'https://zabal.thezao.com';
         
         // ============================================
         // SHARE PAYLOAD BUILDER - SINGLE SOURCE OF TRUTH
@@ -6260,7 +6260,7 @@ async function loadVotes() {
                         return el ? el.textContent : m;
                     });
                     
-                    text = `Just voted ${modeNames.join(', ')} on ZABAL\n\nJoin me → zabal.art`;
+                    text = `Just voted ${modeNames.join(', ')} on ZABAL\n\nJoin me → zabal.thezao.com`;
                     embeds = [MINIAPP_URL + '?share=daily_vote'];
                     mentions = context.selectedFriends || [];
                     contextParam = '?share=daily_vote';
@@ -6268,7 +6268,7 @@ async function loadVotes() {
                     
                 case 'weekly_vote':
                     const platform = context.platform || '';
-                    text = `Backing ${platform} for ZABAL this week 💛\n\nWhat's your signal? → zabal.art`;
+                    text = `Backing ${platform} for ZABAL this week 💛\n\nWhat's your signal? → zabal.thezao.com`;
                     embeds = [MINIAPP_URL + '?share=weekly_vote'];
                     mentions = context.selectedFriends || [];
                     contextParam = '?share=weekly_vote';
@@ -6279,10 +6279,10 @@ async function loadVotes() {
                     const voteType = context.voteType || 'daily';
                     
                     if (voteType === 'daily') {
-                        text = `${winnerName} is leading right now\n\nVote before 5 PM EST → zabal.art`;
+                        text = `${winnerName} is leading right now\n\nVote before 5 PM EST → zabal.thezao.com`;
                         contextParam = `?share=currently_winning&ref=${context.winnerRef || ''}`;
                     } else {
-                        text = `${winnerName} is leading the signal this week\n\nAdd your vote → zabal.art`;
+                        text = `${winnerName} is leading the signal this week\n\nAdd your vote → zabal.thezao.com`;
                         contextParam = `?share=currently_winning&ref=${context.winnerRef || ''}`;
                     }
                     
@@ -6292,7 +6292,7 @@ async function loadVotes() {
                     
                 case 'daily_winner':
                     const dailyWinnerName = context.winnerName || '';
-                    text = `${dailyWinnerName} won today's stream.\nThanks to everyone who voted\nJoin tomorrow → zabal.art`;
+                    text = `${dailyWinnerName} won today's stream.\nThanks to everyone who voted\nJoin tomorrow → zabal.thezao.com`;
                     embeds = [MINIAPP_URL + '?share=daily_winner'];
                     mentions = context.topVoters || [];
                     contextParam = '?share=daily_winner';
@@ -6300,14 +6300,14 @@ async function loadVotes() {
                     
                 case 'weekly_winner':
                     const weeklyWinnerName = context.winnerName || '';
-                    text = `${weeklyWinnerName} is where the ZABAL community showed up this week.\nAppreciate everyone who voted 💛\nJoin the signal → zabal.art`;
+                    text = `${weeklyWinnerName} is where the ZABAL community showed up this week.\nAppreciate everyone who voted 💛\nJoin the signal → zabal.thezao.com`;
                     embeds = [MINIAPP_URL + '?share=weekly_winner'];
                     mentions = context.topVoters || [];
                     contextParam = '?share=weekly_winner';
                     break;
                     
                 case 'live_now':
-                    text = `ZABAL is live!\n\nCome watch us build → zabal.art`;
+                    text = `ZABAL is live!\n\nCome watch us build → zabal.thezao.com`;
                     embeds = [MINIAPP_URL + '?share=live_now'];
                     mentions = context.selectedFriends || [];
                     contextParam = '?share=live_now';
@@ -8588,7 +8588,7 @@ async function loadVotes() {
             if (window.farcasterSDK?.actions?.openComposer) {
                 window.farcasterSDK.actions.openComposer({
                     text: customMessage,
-                    embeds: ['https://zabal.art']
+                    embeds: ['https://zabal.thezao.com']
                 });
             }
         }

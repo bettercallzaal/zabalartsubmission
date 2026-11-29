@@ -123,7 +123,7 @@ async function pathNeynar() {
   console.log('');
   console.log('3. Verify the cron route fires:');
   console.log('     curl -H "Authorization: Bearer $CRON_SECRET" \\');
-  console.log('          https://zabal.art/api/cron/zabal-daily-cast');
+  console.log('          https://zabal.thezao.com/api/cron/zabal-daily-cast');
   console.log('');
   console.log('Daily cron will publish via Neynar (uses your approved');
   console.log('signer to post as the account you tapped Approve from).');
@@ -201,7 +201,7 @@ async function pathQuilibrium() {
   console.log('');
   console.log('  5. Verify:');
   console.log('     curl -H "Authorization: Bearer $CRON_SECRET" \\');
-  console.log('          https://zabal.art/api/cron/zabal-daily-cast');
+  console.log('          https://zabal.thezao.com/api/cron/zabal-daily-cast');
   console.log('');
   console.log('==========================================');
   console.log('  Honest tradeoff');

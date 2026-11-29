@@ -237,7 +237,7 @@ const context = await window.farcasterSDK.context.user;
 ```javascript
 await window.farcasterSDK.actions.composeCast({
     text: "I just voted 🎬 STUDIO on ZABAL Live Hub!",
-    embeds: ["https://zabal.art"]
+    embeds: ["https://zabal.thezao.com"]
 });
 ```
 

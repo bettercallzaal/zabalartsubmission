@@ -20,7 +20,7 @@ const ZAO_POWER_MULTIPLIER = 0.1; // 0.1x per post
 
 // Sharing
 const MAX_SHARE_TAGS = 5;
-const MINIAPP_URL = 'https://zabal.art';
+const MINIAPP_URL = 'https://zabal.thezao.com';
 
 // Modes
 const SUPPORTED_MODES = ['studio', 'market', 'social', 'battle'];

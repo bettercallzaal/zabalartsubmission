@@ -104,7 +104,7 @@ Allow: /
 Disallow: /api/
 Disallow: /.well-known/
 
-Sitemap: https://zabal.art/sitemap.xml
+Sitemap: https://zabal.thezao.com/sitemap.xml
 ```
 
 ### 7. Web Manifest (PWA Support)
@@ -121,7 +121,7 @@ Sitemap: https://zabal.art/sitemap.xml
 ```html
 <link rel="preconnect" href="https://unpkg.com">
 <link rel="preconnect" href="https://esm.sh">
-<link rel="dns-prefetch" href="https://zabal.art">
+<link rel="dns-prefetch" href="https://zabal.thezao.com">
 ```
 
 Preconnects to external resources for faster loading.
@@ -130,7 +130,7 @@ Preconnects to external resources for faster loading.
 
 Each page has a canonical URL to prevent duplicate content issues:
 ```html
-<link rel="canonical" href="https://zabal.art/">
+<link rel="canonical" href="https://zabal.thezao.com/">
 ```
 
 ## Pages Optimized
@@ -192,13 +192,13 @@ The site already has:
 ### Quick Checks
 ```bash
 # Test robots.txt
-curl https://zabal.art/robots.txt
+curl https://zabal.thezao.com/robots.txt
 
 # Test sitemap
-curl https://zabal.art/sitemap.xml
+curl https://zabal.thezao.com/sitemap.xml
 
 # Test manifest
-curl https://zabal.art/site.webmanifest
+curl https://zabal.thezao.com/site.webmanifest
 ```
 
 ## Keywords Strategy
@@ -279,7 +279,7 @@ Good accessibility helps SEO:
 
 2. **Submit Sitemap**
    ```
-   https://zabal.art/sitemap.xml
+   https://zabal.thezao.com/sitemap.xml
    ```
 
 3. **Monitor Performance**
