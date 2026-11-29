@@ -123,51 +123,78 @@ export function ZabalEcosystem() {
       <p style={{ color: DIM, fontSize: '0.9rem', marginBottom: '1.5rem' }}>
         Everything under the ZABAL umbrella - one tap away.
       </p>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1rem',
-        }}
-      >
-        {PORTALS.map((p) => (
-          <a
-            key={p.name}
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              background: PANEL,
-              border: `1px solid ${BORDER}`,
-              borderRadius: 16,
-              padding: '1.25rem',
-              textDecoration: 'none',
-              color: '#fff',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.4rem',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong style={{ fontSize: '1.05rem' }}>{p.name}</strong>
-              <span
-                style={{
-                  fontSize: '0.65rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  color: GOLD,
-                  border: `1px solid ${BORDER}`,
-                  borderRadius: 999,
-                  padding: '2px 8px',
-                }}
-              >
-                {p.badge}
-              </span>
-            </div>
-            <span style={{ color: DIM, fontSize: '0.85rem' }}>{p.blurb}</span>
-          </a>
-        ))}
-      </div>
+      <PortalCards items={PORTALS} />
+    </section>
+  );
+}
+
+export function PortalCards({ items }: { items: Portal[] }) {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+        gap: '1rem',
+      }}
+    >
+      {items.map((p) => (
+        <a
+          key={p.name}
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            background: PANEL,
+            border: `1px solid ${BORDER}`,
+            borderRadius: 16,
+            padding: '1.25rem',
+            textDecoration: 'none',
+            color: '#fff',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.4rem',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <strong style={{ fontSize: '1.05rem' }}>{p.name}</strong>
+            <span
+              style={{
+                fontSize: '0.65rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                color: GOLD,
+                border: `1px solid ${BORDER}`,
+                borderRadius: 999,
+                padding: '2px 8px',
+              }}
+            >
+              {p.badge}
+            </span>
+          </div>
+          <span style={{ color: DIM, fontSize: '0.85rem' }}>{p.blurb}</span>
+        </a>
+      ))}
+    </div>
+
+  );
+}
+
+const TESTING_PLACE: Portal[] = [
+  { name: 'ZABAL Gamez', url: 'https://zabalgamez.com', blurb: 'A free 3-month build-a-thon with a ZAO mentor.', badge: 'Build' },
+  { name: 'ZAO OS', url: 'https://zaoos.com', blurb: 'The lab where new ZAO things are built first.', badge: 'Build' },
+  { name: 'ZAOlingo', url: 'https://zaolingo.vercel.app', blurb: 'Learn to build with Claude Code, a few minutes a day.', badge: 'Build' },
+  { name: 'channelz', url: 'https://channelz-lilac.vercel.app', blurb: 'A Farcaster client with your channels your way.', badge: 'Build' },
+  { name: 'ZAO Video Editor', url: 'https://zao-video-editor.vercel.app', blurb: 'Fast clips, in the browser.', badge: 'Build' },
+];
+
+export function ZabalTestingPlace() {
+  return (
+    <section id="testing" style={{ padding: '2.5rem 2rem', maxWidth: 960, margin: '0 auto' }}>
+      <h2 style={sectionTitle()}>Testing place</h2>
+      <p style={{ color: DIM, fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+        Where Zaal tries new ZABAL things first.
+      </p>
+      <PortalCards items={TESTING_PLACE} />
     </section>
   );
 }
