@@ -514,7 +514,7 @@ Automatically updates `daily_vote_totals` when votes are inserted/deleted
 
 ### Hosting
 - **Platform**: Vercel
-- **Domain**: zabal.art
+- **Domain**: zabal.thezao.com
 - **SSL**: Automatic (Vercel)
 
 ### Environment Variables

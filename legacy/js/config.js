@@ -23,7 +23,7 @@ class Config {
         // No client-side key needed
         
         // App URLs
-        this.MINIAPP_URL = 'https://zabal.art';
+        this.MINIAPP_URL = 'https://zabal.thezao.com';
         
         // Feature Flags
         this.ENABLE_ANALYTICS = true;

@@ -476,14 +476,14 @@ window.shareWithTags = async function() {
         
         console.log('🚀 Opening Farcaster composer');
         console.log('📝 Text:', finalText);
-        console.log('🔗 Embed:', 'https://zabal.art');
+        console.log('🔗 Embed:', 'https://zabal.thezao.com');
         console.log('📺 Channel:', channelKey, '(/zao)');
         
         // Direct SDK call - opens Farcaster composer with client-specific channel
         // Mentions in @username format are automatically handled by the SDK
         const result = await window.farcasterSDK.actions.composeCast({
             text: finalText,
-            embeds: ['https://zabal.art'],
+            embeds: ['https://zabal.thezao.com'],
             channelKey: channelKey
         });
         

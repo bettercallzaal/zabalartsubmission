@@ -8,11 +8,11 @@
     "version": "1",
     "appId": "zabal-voting-miniapp",
     "name": "ZABAL Voting Miniapp",
-    "iconUrl": "https://zabal.art/assets/icon.png",
-    "homeUrl": "https://zabal.art/vote.html",
-    "imageUrl": "https://zabal.art/assets/preview.png",
+    "iconUrl": "https://zabal.thezao.com/assets/icon.png",
+    "homeUrl": "https://zabal.thezao.com/vote.html",
+    "imageUrl": "https://zabal.thezao.com/assets/preview.png",
     "buttonTitle": "🗳️ Vote Now",
-    "splashImageUrl": "https://zabal.art/assets/splash.png",
+    "splashImageUrl": "https://zabal.thezao.com/assets/splash.png",
     "splashBackgroundColor": "#141e27",
     "webhookUrl": "https://api.neynar.com/f/app/a5903c93-eeac-4486-b7f6-4114b1370ebb/event",
     "subtitle": "Vote on stream direction",
@@ -21,6 +21,6 @@
     "tags": ["art", "voting", "community", "streaming", "creative"],
     "ogTitle": "ZABAL Voting Miniapp",
     "ogDescription": "Vote daily on ZABAL's direction! Choose Studio, Market, Social, or Battle mode to shape the stream.",
-    "ogImageUrl": "https://zabal.art/assets/preview.png"
+    "ogImageUrl": "https://zabal.thezao.com/assets/preview.png"
   }
 }

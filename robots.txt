@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /.well-known/
 
-Sitemap: https://zabal.art/sitemap.xml
+Sitemap: https://zabal.thezao.com/sitemap.xml

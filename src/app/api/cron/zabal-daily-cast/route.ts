@@ -64,7 +64,7 @@ function formatTallyLine(totals: ModeTotal[]): {
 
   if (totalPower === 0) {
     return {
-      text: 'ZABAL today: no votes yet this week. Be first. zabal.art',
+      text: 'ZABAL today: no votes yet this week. Be first. zabal.thezao.com',
       leader: null,
     };
   }
@@ -77,7 +77,7 @@ function formatTallyLine(totals: ModeTotal[]): {
     .join(' - ');
 
   return {
-    text: `ZABAL today: ${pcts}. Vote -> zabal.art`,
+    text: `ZABAL today: ${pcts}. Vote -> zabal.thezao.com`,
     leader,
   };
 }
@@ -112,8 +112,8 @@ export async function GET(req: NextRequest) {
     const totals = await fetchWeekTotals();
     const { text, leader } = formatTallyLine(totals);
     const embedUrl = leader
-      ? `https://zabal.art?mode=${leader}`
-      : 'https://zabal.art';
+      ? `https://zabal.thezao.com?mode=${leader}`
+      : 'https://zabal.thezao.com';
     const result = await publishCast({
       text,
       embeds: [embedUrl],

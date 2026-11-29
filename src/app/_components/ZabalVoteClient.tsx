@@ -182,7 +182,7 @@ export function ZabalVoteClient({ initialTotals }: { initialTotals: ModeTotal[] 
         // mode-aware deep link - landing page reads ?mode= and uses
         // a mode-highlighted OG variant so the cast preview shows the
         // user's faction (Research Doc 733, ranked action #3).
-        embeds: [`https://zabal.art?mode=${mode.id}`],
+        embeds: [`https://zabal.thezao.com?mode=${mode.id}`],
         // Route every share-cast into the /zao channel so subscribers
         // see it in addition to the user's followers. Free 2x distribution
         // (Research Doc 733, Sub-Agent C - largest under-used SDK lever).
@@ -198,7 +198,7 @@ export function ZabalVoteClient({ initialTotals }: { initialTotals: ModeTotal[] 
       // Deep-link to the hub. fc:miniapp embed on / makes the URL
       // open as a Mini App launch card if pasted into Farcaster, or
       // a normal browser link anywhere else.
-      await navigator.clipboard.writeText('https://zabal.art');
+      await navigator.clipboard.writeText('https://zabal.thezao.com');
       setStatus('Link copied. Paste it anywhere.');
     } catch {
       setStatus('Copy failed - long-press to copy the URL bar.');

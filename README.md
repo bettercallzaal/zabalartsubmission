@@ -3,7 +3,7 @@
 > Community-driven voting platform for ZABAL's stream direction
 
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/bettercallzaal/zabalartsubmission/releases)
-[![Production Ready](https://img.shields.io/badge/status-production%20ready-success)](https://zabal.art)
+[![Production Ready](https://img.shields.io/badge/status-production%20ready-success)](https://zabal.thezao.com)
 [![Farcaster](https://img.shields.io/badge/platform-Farcaster-purple)](https://warpcast.com)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 

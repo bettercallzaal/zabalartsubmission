@@ -14,7 +14,7 @@ import {
 import { supabaseAdmin } from '@/lib/db/supabase';
 
 
-// Mode-aware metadata. When a share-cast embeds `https://zabal.art?mode=music`,
+// Mode-aware metadata. When a share-cast embeds `https://zabal.thezao.com?mode=music`,
 // Farcaster fetches this page, reads fc:miniapp, and renders the preview
 // card with the mode-highlighted OG variant. Each share now carries the
 // user's faction. (Research Doc 733, ranked action #3.)
@@ -30,14 +30,14 @@ export async function generateMetadata({
     : '';
   const embed = JSON.stringify({
     version: '1',
-    imageUrl: `https://zabal.art/og${modeQuery}`,
+    imageUrl: `https://zabal.thezao.com/og${modeQuery}`,
     button: {
       title: 'Vote on ZAO',
       action: {
         type: 'launch_miniapp',
-        url: 'https://zabal.art',
+        url: 'https://zabal.thezao.com',
         name: 'ZABAL',
-        splashImageUrl: 'https://zabal.art/splash.png',
+        splashImageUrl: 'https://zabal.thezao.com/splash.png',
         splashBackgroundColor: '#0a0a0a',
       },
     },
@@ -49,8 +49,8 @@ export async function generateMetadata({
     openGraph: {
       title: 'ZABAL - Vote on ZAO Direction',
       description: 'Weekly community vote, $ZABAL token, and the whole ZABAL ecosystem.',
-      url: 'https://zabal.art',
-      images: [`https://zabal.art/og${modeQuery}`],
+      url: 'https://zabal.thezao.com',
+      images: [`https://zabal.thezao.com/og${modeQuery}`],
     },
     other: {
       'fc:miniapp': embed,

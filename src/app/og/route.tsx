@@ -10,7 +10,7 @@ import { supabaseAdmin } from '@/lib/db/supabase';
 //   This is what share-casts from ZabalVoteClient embed (?mode=X).
 // - Without mode: renders a dynamic tally card with 4 horizontal
 //   bars showing live week percentages. One Supabase read per
-//   cache-window. This is the bare zabal.art preview.
+//   cache-window. This is the bare zabal.thezao.com preview.
 //
 // Runtime is `nodejs` because supabaseAdmin needs Node APIs. The
 // static mode-branch still works fine on Node, just doesn't hit DB.
@@ -146,7 +146,7 @@ function renderModeCard(selected: ModeId) {
           letterSpacing: 2,
         }}
       >
-        zabal.art
+        zabal.thezao.com
       </div>
     </div>
   );
@@ -187,7 +187,7 @@ function renderTallyCard(rows: Array<{ id: ModeId; pct: number }>, totalPower: n
         >
           ZABAL
         </div>
-        <div style={{ display: 'flex', fontSize: 24, color: '#a0a0a0', letterSpacing: 2 }}>zabal.art</div>
+        <div style={{ display: 'flex', fontSize: 24, color: '#a0a0a0', letterSpacing: 2 }}>zabal.thezao.com</div>
       </div>
 
       <div style={{ display: 'flex', fontSize: 30, color: '#e0ddaa', marginTop: 8, fontWeight: 700 }}>

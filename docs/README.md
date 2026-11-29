@@ -17,7 +17,7 @@ This folder contains detailed documentation for the ZABAL Live Hub project.
 
 ## 🚀 Quick Links
 
-- **Live App**: https://zabal.art
+- **Live App**: https://zabal.thezao.com
 - **Farcaster**: https://warpcast.com/zaal
 - **GitHub**: https://github.com/bettercallzaal/zabalartsubmission
 

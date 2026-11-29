@@ -101,18 +101,18 @@
 
 ```json
 {
-  "splashImageUrl": "https://zabal.art/assets/splash.png",
+  "splashImageUrl": "https://zabal.thezao.com/assets/splash.png",
   "splashBackgroundColor": "#141e27",
-  "iconUrl": "https://zabal.art/assets/logo.png",
-  "imageUrl": "https://zabal.art/assets/preview.png",
-  "ogImageUrl": "https://zabal.art/assets/preview.png"
+  "iconUrl": "https://zabal.thezao.com/assets/logo.png",
+  "imageUrl": "https://zabal.thezao.com/assets/preview.png",
+  "ogImageUrl": "https://zabal.thezao.com/assets/preview.png"
 }
 ```
 
 ## 🔍 Troubleshooting
 
 ### Splash Screen Not Showing Correctly:
-1. Verify image is accessible: `curl -I https://zabal.art/assets/splash.png`
+1. Verify image is accessible: `curl -I https://zabal.thezao.com/assets/splash.png`
 2. Check image dimensions: Should be 1536x1024 or similar 3:2 ratio
 3. Ensure `sdk.actions.ready()` is called after app loads
 4. Test in incognito mode to rule out caching

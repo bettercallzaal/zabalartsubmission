@@ -21,7 +21,7 @@
 ### **Database Flow (Client-Side Connection):**
 
 ```
-User Opens Site (zabal.art)
+User Opens Site (zabal.thezao.com)
          ↓
 Browser loads JavaScript
          ↓
@@ -298,7 +298,7 @@ After setup, verify everything works:
 
 ### **1. Test Database Connection**
 ```javascript
-// Open browser console on zabal.art
+// Open browser console on zabal.thezao.com
 // You should see:
 ✅ Configuration validated
 ✅ Supabase client initialized
