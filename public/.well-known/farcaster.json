@@ -1,8 +1,8 @@
 {
   "accountAssociation": {
-    "header": "TODO_HEADER",
-    "payload": "TODO_PAYLOAD",
-    "signature": "TODO_SIGNATURE"
+    "header": "eyJmaWQiOjE5NjQwLCJ0eXBlIjoiY3VzdG9keSIsImtleSI6IjB4MDIxQTU2NUM0MzdCN2Q0YzM0MjA0MDcxRjk1RUQ0MzcxNjJBNUZjQiJ9",
+    "payload": "eyJkb21haW4iOiJ6YWJhbC50aGV6YW8uY29tIn0",
+    "signature": "zcMQCJUR5EqggXIMyV3O51CcgWxO7FK/jx7XDX9XJYN8gdI+D/uLiYCqzOrHewtbxiFuRw7quRcKS8TI5+b0mhs="
   },
   "miniapp": {
     "version": "1",
@@ -13,8 +13,13 @@
     "splashBackgroundColor": "#0a0a0a",
     "webhookUrl": "https://zabal.thezao.com/api/miniapp/webhook",
     "subtitle": "Vote on ZAO Direction",
-    "description": "ZABAL - Vote weekly on ZAO focus (Music, Governance, Events, Build), hold $ZABAL, and explore the ecosystem.",
+    "description": "ZABAL - Vote weekly on ZAO focus (Music, Governance, Events, Build), hold ZABAL, and explore the ecosystem.",
     "primaryCategory": "social",
-    "tags": ["community", "governance", "voting", "web3"]
+    "tags": [
+      "community",
+      "governance",
+      "voting",
+      "web3"
+    ]
   }
 }
