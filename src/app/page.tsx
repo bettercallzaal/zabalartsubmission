@@ -1,385 +1,120 @@
-import { Metadata } from 'next';
-import { Suspense } from 'react';
-import { ZabalVoteClient } from './_components/ZabalVoteClient';
-import { ZabalNav, ZabalTokenPanel, ZabalEcosystem, ZabalTestingPlace, ZabalAbout } from './_components/ZabalHub';
-import { LastWeekBanner } from './_components/LastWeekBanner';
-import { ZaoStockHero } from './_components/ZaoStockHero';
-import { LtaePodcastStrip } from './_components/LtaePodcastStrip';
-import { Past4WeeksSparkline } from './_components/Past4WeeksSparkline';
-import {
-  VoteCardsSkeleton,
-  LeaderboardSkeleton,
-  SpotlightCardSkeleton,
-} from './_components/Skeletons';
-import { supabaseAdmin } from '@/lib/db/supabase';
+import type { Metadata } from 'next';
 
-
-// Mode-aware metadata. When a share-cast embeds `https://zabal.thezao.com?mode=music`,
-// Farcaster fetches this page, reads fc:miniapp, and renders the preview
-// card with the mode-highlighted OG variant. Each share now carries the
-// user's faction. (Research Doc 733, ranked action #3.)
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ mode?: string }>;
-}): Promise<Metadata> {
-  const { mode } = await searchParams;
-  const validModes = ['music', 'governance', 'events', 'build'] as const;
-  const modeQuery = validModes.includes(mode as (typeof validModes)[number])
-    ? `?mode=${mode}`
-    : '';
-  const embed = JSON.stringify({
-    version: '1',
-    imageUrl: `https://zabal.thezao.com/og${modeQuery}`,
-    button: {
-      title: 'Vote on ZAO',
-      action: {
-        type: 'launch_miniapp',
-        url: 'https://zabal.thezao.com',
-        name: 'ZABAL',
-        splashImageUrl: 'https://zabal.thezao.com/splash.png',
-        splashBackgroundColor: '#0a0a0a',
-      },
-    },
-  });
-  return {
-    title: 'ZABAL - Vote on ZAO Direction',
-    description:
-      'The ZABAL hub - vote weekly on ZAO focus (Music, Governance, Events, Build), hold $ZABAL, and explore the ecosystem.',
-    openGraph: {
-      title: 'ZABAL - Vote on ZAO Direction',
-      description: 'Weekly community vote, $ZABAL token, and the whole ZABAL ecosystem.',
+const title = 'ZABAL | ZABAL Gamez Season 2';
+const description =
+  'ZABAL is getting ready for ZABAL Gamez Season 2. Subscribe to The ZAO Newsletter for updates.';
+const miniappEmbed = JSON.stringify({
+  version: '1',
+  imageUrl: 'https://zabal.thezao.com/og',
+  button: {
+    title: 'Explore ZABAL',
+    action: {
+      type: 'launch_miniapp',
       url: 'https://zabal.thezao.com',
-      images: [`https://zabal.thezao.com/og${modeQuery}`],
+      name: 'ZABAL',
+      splashImageUrl: 'https://zabal.thezao.com/splash.png',
+      splashBackgroundColor: '#0a0a0a',
     },
-    other: {
-      'fc:miniapp': embed,
-      'fc:frame': embed,
-    },
-  };
-}
+  },
+});
 
-// Per-request render - the hub pulls live vote/leaderboard data from
-// Supabase, so it must not be statically prerendered at build time
-// (build runs without DB env vars).
-export const dynamic = 'force-dynamic';
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: 'https://zabal.thezao.com',
+    images: ['https://zabal.thezao.com/og'],
+  },
+  other: {
+    'fc:miniapp': miniappEmbed,
+    'fc:frame': miniappEmbed,
+  },
+};
 
-interface ModeTotal {
-  mode: string;
-  vote_count: number;
-  total_power: number;
-}
+const panelStyle = {
+  background: 'rgba(20, 30, 39, 0.6)',
+  border: '1px solid rgba(224, 221, 170, 0.2)',
+  borderRadius: 16,
+  padding: '1.5rem',
+} as const;
 
-async function getWeekTotals(): Promise<ModeTotal[]> {
-  const { data, error } = await supabaseAdmin.rpc('get_this_zabal_weeks_votes');
-  if (error || !data) return [];
-  return data as ModeTotal[];
-}
-
-interface LeaderRow {
-  rank: number;
-  fid: number;
-  username: string | null;
-  score: number;
-  streak: number;
-  prev_rank?: number | null;
-  rank_change?: number | null;
-}
-
-// Try the delta-aware RPC first; fall back to the original
-// get_zabal_leaderboard if the new RPC isn't installed yet (pre-migration).
-async function getLeaderboard(): Promise<LeaderRow[]> {
-  const delta = await supabaseAdmin.rpc('get_zabal_leaderboard_with_delta', { p_limit: 25 });
-  if (!delta.error && delta.data) return delta.data as LeaderRow[];
-  const base = await supabaseAdmin.rpc('get_zabal_leaderboard', { p_limit: 25 });
-  if (base.error || !base.data) return [];
-  return base.data as LeaderRow[];
-}
-
-interface WinnerRow {
-  username: string | null;
-  fid: number;
-  wins: number;
-}
-
-async function getTopWinner(): Promise<WinnerRow | null> {
-  const { data, error } = await supabaseAdmin.rpc('get_zabal_spotlight_leaderboard', { p_limit: 1 });
-  if (error || !data || (data as WinnerRow[]).length === 0) return null;
-  return (data as WinnerRow[])[0];
-}
-
-// ---------- streaming sections (each awaits its own RPC) ----------
-
-async function VoteSection() {
-  const totals = await getWeekTotals();
-  return (
-    <div id="vote">
-      <ZabalVoteClient initialTotals={totals} />
-    </div>
-  );
-}
-
-async function SpotlightCard() {
-  const topWinner = await getTopWinner();
-  return (
-    <section id="spotlight" style={{ padding: '2.5rem 2rem', maxWidth: 960, margin: '0 auto' }}>
-      <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#e0ddaa' }}>
-        Member Spotlight
-      </h2>
-      <a
-        href="/spotlight"
-        style={{
-          display: 'block',
-          background: 'rgba(20, 30, 39, 0.6)',
-          border: '1px solid rgba(224, 221, 170, 0.2)',
-          borderRadius: 16,
-          padding: '1.5rem',
-          textDecoration: 'none',
-          color: '#fff',
-        }}
-      >
-        <p style={{ margin: 0, fontSize: '1rem' }}>
-          {topWinner
-            ? `Latest spotlight winner: ${topWinner.username ?? `fid ${topWinner.fid}`} (${topWinner.wins} win${topWinner.wins === 1 ? '' : 's'}).`
-            : 'Weekly recognition for ZAO members who ship.'}
-        </p>
-        <p style={{ margin: '0.5rem 0 0', color: '#e0ddaa', fontSize: '0.9rem' }}>
-          Nominate Mon-Wed, vote Thu-Sun -&gt;
-        </p>
-      </a>
-    </section>
-  );
-}
-
-async function LeaderboardSection() {
-  const leaders = await getLeaderboard();
-  return (
-    <section id="leaderboard" style={{ padding: '0 2rem 2rem', maxWidth: 960, margin: '0 auto' }}>
-      <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#e0ddaa' }}>
-        Top voters
-      </h2>
-      <div style={{ border: '1px solid rgba(224, 221, 170, 0.2)', borderRadius: 12, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-          <thead>
-            <tr style={{ background: 'rgba(20, 30, 39, 0.6)' }}>
-              <th style={th()}>#</th>
-              <th style={th()}>Voter</th>
-              <th style={th({ textAlign: 'right' })}>Score</th>
-              <th style={th({ textAlign: 'right' })}>Streak</th>
-              <th style={th({ textAlign: 'right' })}>Wk</th>
-            </tr>
-          </thead>
-          <tbody>
-            {leaders.length === 0 && (
-              <tr>
-                <td colSpan={5} style={{ padding: '1.5rem', textAlign: 'center', color: '#a0a0a0' }}>
-                  No votes yet this week. Be first.
-                </td>
-              </tr>
-            )}
-            {leaders.map((row) => (
-              <tr key={row.fid} style={{ borderTop: '1px solid rgba(224, 221, 170, 0.1)' }}>
-                <td style={td()}>{row.rank}</td>
-                <td style={td()}>{row.username ?? `fid ${row.fid}`}</td>
-                <td style={td({ textAlign: 'right' })}>{row.score}</td>
-                <td style={td({ textAlign: 'right' })}>{streakBadge(row.streak)}</td>
-                <td style={td({ textAlign: 'right' })}>{rankDeltaBadge(row.prev_rank, row.rank_change)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#a0a0a0' }}>
-        Cumulative leaderboard powers the $ZABAL Empire via Empire Builder.
-      </p>
-    </section>
-  );
-}
-
-// ---------- page shell (sync, streams the data sections) ----------
+const linkStyle = {
+  display: 'inline-flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  minHeight: 48,
+  padding: '0.75rem 1rem',
+  borderRadius: 999,
+  background: '#e0ddaa',
+  color: '#0a0a0a',
+  fontWeight: 700,
+  textDecoration: 'none',
+} as const;
 
 export default function ZabalPage() {
   return (
     <main
       style={{
         minHeight: '100vh',
+        boxSizing: 'border-box',
+        padding: '1.5rem 1rem 3rem',
         background: 'linear-gradient(135deg, #0a0a0a 0%, #141e27 100%)',
-        color: '#ffffff',
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif',
+        color: '#fff',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif',
       }}
     >
-      <ZabalNav />
+      <div style={{ width: '100%', maxWidth: 760, margin: '0 auto' }}>
+        <header style={{ padding: '3rem 0 2rem', textAlign: 'center' }}>
+          <p style={{ margin: '0 0 0.5rem', color: '#e0ddaa', letterSpacing: '0.18em', fontSize: '0.8rem' }}>
+            THE ZAO PRESENTS
+          </p>
+          <h1
+            style={{
+              margin: 0,
+              fontSize: 'clamp(2.8rem, 14vw, 5.5rem)',
+              lineHeight: 1,
+              fontWeight: 900,
+              letterSpacing: '0.06em',
+              background: 'linear-gradient(135deg, #ffffff 0%, #e0ddaa 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            ZABAL
+          </h1>
+          <p style={{ margin: '1rem auto 0', maxWidth: 520, color: '#c1c1c1', fontSize: '1.05rem', lineHeight: 1.6 }}>
+            ZABAL Gamez is a free build-a-thon with The ZAO, bringing people together to learn through workshops and build for the ZAO ecosystem. Season 1 moved from workshops to an open build and live finals.
+          </p>
+        </header>
 
-      {/* Hero - identity above the fold, no data dependency, streams immediately */}
-      <header style={{ padding: '3rem 2rem 1.5rem', textAlign: 'center', maxWidth: 960, margin: '0 auto' }}>
-        <h1
-          style={{
-            fontSize: 'clamp(3rem, 10vw, 6rem)',
-            fontWeight: 900,
-            letterSpacing: '0.1em',
-            background: 'linear-gradient(135deg, #ffffff 0%, #e0ddaa 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-            marginBottom: '0.75rem',
-          }}
-        >
-          ZABAL
-        </h1>
-        <p style={{ color: '#a0a0a0', fontSize: '1.05rem', maxWidth: 560, margin: '0 auto' }}>
-          The umbrella over everything Zaal builds - The ZAO, WaveWarZ, ZAO Festivals, and the
-          $ZABAL economy. Vote weekly on where it goes.
-        </p>
-      </header>
+        <section style={{ ...panelStyle, marginBottom: '1rem' }}>
+          <h2 style={{ margin: '0 0 0.5rem', color: '#e0ddaa', fontSize: '1.25rem' }}>Season 1 recap</h2>
+          <p style={{ margin: '0 0 1rem', color: '#c1c1c1', lineHeight: 1.6 }}>
+            Season 1 brought together workshops, community projects, and finals. Explore the full recap, projects, and recordings on the ZABAL Gamez site.
+          </p>
+          <a href="https://zabalgamez.com" target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, background: 'transparent', color: '#e0ddaa', border: '1px solid rgba(224, 221, 170, 0.5)' }}>
+            Explore ZABAL Gamez
+          </a>
+        </section>
 
-      {/* Last week's winner - thin strip, no fallback (optional flair).
-          Renders nothing until database/last-week-winner-rpc.sql is
-          applied in Supabase. */}
-      <Suspense fallback={null}>
-        <LastWeekBanner />
-      </Suspense>
-
-      {/* Vote cards - streams in as get_this_zabal_weeks_votes resolves */}
-      <Suspense fallback={<VoteCardsSkeleton />}>
-        <VoteSection />
-      </Suspense>
-
-      {/* Static sections render immediately */}
-      <ZabalTokenPanel />
-      <ZaoStockHero />
-      <ZabalEcosystem />
-      <ZabalTestingPlace />
-
-      {/* LTAE live-status strip between ecosystem + spotlight - thin
-          bridge between 'all the projects' and 'community moments' */}
-      <section style={{ padding: '0 2rem 1.5rem', maxWidth: 960, margin: '0 auto' }}>
-        <LtaePodcastStrip />
-      </section>
-
-      {/* Streams as get_zabal_spotlight_leaderboard resolves */}
-      <Suspense fallback={<SpotlightCardSkeleton />}>
-        <SpotlightCard />
-      </Suspense>
-
-      {/* Past 4 weeks momentum sparkline - above the cumulative
-          leaderboard, anchors week-over-week story. Renders nothing
-          until database/zabal-4week-winners-rpc.sql is applied. */}
-      <Suspense fallback={null}>
-        <Past4WeeksSparkline />
-      </Suspense>
-
-      {/* Streams last - leaderboard table is not above the fold */}
-      <Suspense fallback={<LeaderboardSkeleton />}>
-        <LeaderboardSection />
-      </Suspense>
-
-      <ZabalAbout />
+        <section style={{ ...panelStyle, textAlign: 'center' }}>
+          <h2 style={{ margin: '0 0 0.5rem', color: '#e0ddaa', fontSize: '1.5rem' }}>Season 2 is coming</h2>
+          <p style={{ margin: '0 0 1.25rem', color: '#c1c1c1', lineHeight: 1.6 }}>
+            Subscribe to The ZAO Newsletter for updates as Season 2 takes shape.
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <a href="https://blog.thezao.com" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+              Subscribe to The ZAO Newsletter
+            </a>
+            <a href="https://warpcast.com/bettercallzaal" target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, background: 'transparent', color: '#e0ddaa', border: '1px solid rgba(224, 221, 170, 0.5)' }}>
+              Follow on Farcaster
+            </a>
+          </div>
+        </section>
+      </div>
     </main>
   );
-}
-
-// Week-over-week rank delta badge. Text labels only (brand rule, no
-// arrow emoji). [NEW] for voters who weren't in last week's
-// computed ranking; [UP N] / [DOWN N] for movement; [--] for steady.
-// Renders '-' when delta data isn't present (pre-migration leaderboard).
-// (Research Doc 733, ranked action #15.)
-function rankDeltaBadge(
-  prevRank: number | null | undefined,
-  change: number | null | undefined,
-): React.ReactNode {
-  if (change === undefined && prevRank === undefined) {
-    // RPC returned the no-delta shape (pre-migration). Hide column content.
-    return <span style={{ color: '#444' }}>-</span>;
-  }
-  if (prevRank == null || change == null) {
-    return (
-      <span
-        style={{
-          display: 'inline-block',
-          background: 'rgba(224, 221, 170, 0.15)',
-          border: '1px solid rgba(224, 221, 170, 0.5)',
-          color: '#e0ddaa',
-          borderRadius: 999,
-          padding: '2px 8px',
-          fontSize: '0.72rem',
-          fontWeight: 700,
-          letterSpacing: '0.04em',
-        }}
-        title="New to the top 25 this week."
-      >
-        NEW
-      </span>
-    );
-  }
-  if (change === 0) {
-    return <span style={{ color: '#666' }}>--</span>;
-  }
-  const climbed = change > 0;
-  const color = climbed ? '#22c55e' : '#ef4444';
-  return (
-    <span
-      style={{
-        display: 'inline-block',
-        color,
-        fontVariantNumeric: 'tabular-nums',
-        fontSize: '0.82rem',
-        fontWeight: 700,
-        letterSpacing: '0.02em',
-      }}
-      title={`${climbed ? 'Climbed' : 'Fell'} ${Math.abs(change)} place${Math.abs(change) === 1 ? '' : 's'} from rank ${prevRank} last week.`}
-    >
-      {`${climbed ? '+' : ''}${change}`}
-    </span>
-  );
-}
-
-// Streak badge - >=4 weeks gets gold pill + [STREAK] tag (text-only,
-// no emoji per brand rule). Visible streaks are the #1 documented
-// retention lever on FC Mini Apps (Research Doc 733, Sub-Agent D).
-function streakBadge(weeks: number): React.ReactNode {
-  if (weeks <= 0) return <span style={{ color: '#666' }}>-</span>;
-  if (weeks < 4) {
-    return <span style={{ color: '#e0ddaa' }}>{`${weeks}w`}</span>;
-  }
-  return (
-    <span
-      style={{
-        display: 'inline-block',
-        background: 'rgba(224, 221, 170, 0.18)',
-        border: '1px solid rgba(224, 221, 170, 0.5)',
-        color: '#e0ddaa',
-        borderRadius: 999,
-        padding: '2px 10px',
-        fontSize: '0.8rem',
-        fontWeight: 700,
-        letterSpacing: '0.04em',
-      }}
-      title={`${weeks} week voting streak - showing up matters.`}
-    >
-      {`${weeks}w STREAK`}
-    </span>
-  );
-}
-
-function th(extra: React.CSSProperties = {}): React.CSSProperties {
-  return {
-    padding: '0.75rem 1rem',
-    fontSize: '0.85rem',
-    fontWeight: 600,
-    color: '#a0a0a0',
-    textTransform: 'uppercase',
-    letterSpacing: '0.05em',
-    textAlign: 'left',
-    ...extra,
-  };
-}
-
-function td(extra: React.CSSProperties = {}): React.CSSProperties {
-  return {
-    padding: '0.75rem 1rem',
-    fontSize: '0.95rem',
-    color: '#ffffff',
-    ...extra,
-  };
 }
