@@ -94,7 +94,7 @@ v2.0.0 stabilizes the core voting experience in the ZABAL Live Hub Farcaster Min
 
 - **Frontend:** Auto-deployed via Vercel on push to `main`
 - **Backend:** Supabase RPC functions updated manually
-- **Environment:** Production (`https://zabal.art`)
+- **Environment:** Production (`https://zabal.thezao.com`)
 
 ---
 
@@ -108,7 +108,7 @@ This release represents a stable foundation for the ZABAL Live Hub voting system
 
 ## 🔗 Links
 
-- **Live App:** https://zabal.art
+- **Live App:** https://zabal.thezao.com
 - **Repository:** https://github.com/bettercallzaal/zabalartsubmission
 - **Farcaster Frame:** https://warpcast.com/~/developers/frames
 

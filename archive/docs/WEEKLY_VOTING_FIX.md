@@ -228,7 +228,7 @@ ADD COLUMN IF NOT EXISTS vote_power INTEGER NOT NULL DEFAULT 1;
 - [ ] **Expected:** Same vote power used for both daily and weekly votes
 
 ### **Test Outside Farcaster (Fallback Mode)**
-- [ ] Open `https://zabal.art` in regular browser
+- [ ] Open `https://zabal.thezao.com` in regular browser
 - [ ] **Expected:** App uses fallback FID
 - [ ] **Expected:** Daily voting works
 - [ ] **Expected:** Weekly voting unlocks after daily vote

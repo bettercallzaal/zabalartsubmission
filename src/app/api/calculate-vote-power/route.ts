@@ -9,7 +9,7 @@ import { fidSchema } from '@/lib/validation/zabal-schemas';
  *
  * Computes per-FID weekly vote power for ZABAL Live Hub voting.
  *
- * Formula (matches legacy zabal.art):
+ * Formula (matches legacy https://zabal.thezao.com):
  *   base       = 1
  *   zaoBonus   = match(zaoCasts) { >=50: 3, >=20: 2, >=5: 1, else 0 }
  *   neynarMul  = match(neynarUserScore) { >=0.9: 1.5, >=0.7: 1.25, <0.5: 0.5, else 1.0 }

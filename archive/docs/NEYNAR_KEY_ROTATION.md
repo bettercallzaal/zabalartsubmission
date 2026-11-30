@@ -59,7 +59,7 @@
 2. Or manually redeploy in Vercel dashboard
 
 ### Step 4: Test
-1. Open https://zabal.art in Farcaster
+1. Open https://zabal.thezao.com in Farcaster
 2. Vote daily (triggers vote power calculation)
 3. Check browser console - should see:
    ```

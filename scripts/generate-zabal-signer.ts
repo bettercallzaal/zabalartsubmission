@@ -1,22 +1,21 @@
 /**
  * ZABAL Farcaster signer setup - dual path.
  *
- * Two ways to authorize the daily ZABAL cron cast to post on behalf
- * of the Zaal-owned Farcaster account (bettercallzaal by default):
+ * Two ways to register a signer for the Zaal-owned Farcaster account
+ * (bettercallzaal by default):
  *
  *   A) Neynar managed signer (default, ~5 min, recommended)
  *      - Neynar generates + holds the keypair
  *      - You tap Approve in Warpcast on your phone
- *      - Daily cron uses Neynar publish_cast for the WRITE
- *      - Reads still go through HAATZ via existing FARCASTER_READ_API_BASE
- *      - Requires: NEYNAR_API_KEY (already set for vote-power lookup)
+ *      - Publishes through Neynar's managed signer
+ *      - Requires: NEYNAR_API_KEY
  *
  *   B) Pure HAATZ + manual KeyGateway.add() on Optimism (--quilibrium flag)
  *      - This script generates the keypair locally (you keep the private key)
  *      - You sign + submit a SignedKeyRequest on Optimism via Etherscan
  *        with the custody EOA that owns the FID
- *      - Daily cron uses HAATZ /v1/submitMessage with your locally-stored
- *        signer - zero Neynar surface for writes
+ *      - Publishes through HAATZ /v1/submitMessage with your locally-stored
+ *        signer
  *      - More setup work, no vendor lock-in
  *
  * Usage:
@@ -121,13 +120,7 @@ async function pathNeynar() {
   console.log('');
   console.log('   (NEYNAR_API_KEY is already set; nothing else to change.)');
   console.log('');
-  console.log('3. Verify the cron route fires:');
-  console.log('     curl -H "Authorization: Bearer $CRON_SECRET" \\');
-  console.log('          https://zabal.thezao.com/api/cron/zabal-daily-cast');
-  console.log('');
-  console.log('Daily cron will publish via Neynar (uses your approved');
-  console.log('signer to post as the account you tapped Approve from).');
-  console.log('Reads still go through HAATZ free. ~$0/month at free tier.');
+  console.log('Signer approval is complete.');
   console.log('');
   console.log('To rotate or revoke: Warpcast -> Settings -> Connected Apps');
   console.log('-> find Neynar -> Remove. Done.');
@@ -198,10 +191,6 @@ async function pathQuilibrium() {
   console.log('     ZABAL_FID                = <your FID>');
   console.log('     ZABAL_SIGNER_PRIVATE_KEY = ' + privateKeyHex);
   console.log('     ZABAL_HUB_URL            = https://haatz.quilibrium.com');
-  console.log('');
-  console.log('  5. Verify:');
-  console.log('     curl -H "Authorization: Bearer $CRON_SECRET" \\');
-  console.log('          https://zabal.thezao.com/api/cron/zabal-daily-cast');
   console.log('');
   console.log('==========================================');
   console.log('  Honest tradeoff');

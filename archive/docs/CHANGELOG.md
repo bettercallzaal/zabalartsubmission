@@ -109,5 +109,5 @@ First stable production release of ZABAL Live Hub - a Farcaster miniapp for comm
 
 ---
 
-**Live Site**: https://zabal.art
+**Live Site**: https://zabal.thezao.com
 **Repository**: https://github.com/bettercallzaal/zabalartsubmission

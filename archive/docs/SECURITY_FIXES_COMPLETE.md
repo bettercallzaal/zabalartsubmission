@@ -76,7 +76,7 @@ Vercel will auto-deploy with the new serverless function.
 
 ### Step 3: Test in Farcaster
 
-1. Open https://zabal.art in Farcaster
+1. Open https://zabal.thezao.com in Farcaster
 2. Vote daily
 3. Check console logs - should see:
    ```

@@ -9,23 +9,16 @@
 
 ## 📖 Overview
 
-ZABAL Live Hub is a Farcaster miniapp that allows the community to vote on the direction of ZABAL's creative streams. Users can vote for one of four modes daily:
+ZABAL Gamez brings artists, builders, and creators together to make work for The ZAO. Season 1 paired workshops and open building with live finals. Season 2 is coming.
 
-- 🎬 **Studio Mode** - Focus on art creation and production
-- 🛒 **Market Mode** - Engage with the NFT marketplace
-- 🌐 **Social Mode** - Community interaction and engagement
-- ⚔️ **Battle Mode** - Competitive creative challenges
+- **Season 1** - Workshops, open building, and live finals ran from June through August 2026.
+- **Season 2** - Subscribe to The ZAO Newsletter at [blog.thezao.com](https://blog.thezao.com) for updates.
+- **Farcaster** - Follow [Zaal](https://farcaster.xyz/zaal).
 
 ## ✨ Features
 
-### Core Functionality
-- ✅ **Multi-mode voting** - Vote for multiple modes simultaneously (up to 4)
-- ✅ **Friend tagging** - Tag up to 10 friends when sharing votes
-- ✅ **Vote sharing** - Share votes to Farcaster with dynamic cast text
-- ✅ **Real-time updates** - Live vote counts and leaderboard with 30s refresh
-- ✅ **Vote history** - Track your voting patterns and streaks
-- ✅ **Leader highlighting** - Visual indicator for the leading mode
-- ✅ **Reconnect feature** - Reconnect with friends you haven't interacted with
+### Season 2 updates
+The homepage shares the Season 1 recap and links to The ZAO Newsletter and Zaal's Farcaster profile.
 
 ### Production Features
 - ✅ **Error handling** - Comprehensive error recovery with retry logic
@@ -264,7 +257,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 - Twitter: [@zabal](https://twitter.com/zabal)
 - Farcaster: [@zaal](https://warpcast.com/zaal)
-- Email: support@zabal.art
+- Website: https://zabal.thezao.com
 
 ## 🔄 Changelog
 

@@ -642,7 +642,7 @@ const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'farcaster',
     options: {
         scopes: 'read:user',
-        redirectTo: 'https://zabal.art/auth/callback'
+        redirectTo: 'https://zabal.thezao.com/auth/callback'
     }
 });
 ```

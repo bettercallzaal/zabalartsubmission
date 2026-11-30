@@ -13,9 +13,7 @@
 //
 //   3. Else throws "no signer configured"
 //
-// Either backend posts the same content + channel. The route handler
-// in api/cron/zabal-daily-cast doesn't need to know which backend
-// is active - it just calls publishCast() and gets back a hash.
+// Either backend posts the supplied content to the selected channel.
 
 import {
   makeCastAdd,
