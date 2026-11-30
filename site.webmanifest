@@ -1,7 +1,7 @@
 {
-    "name": "ZABAL Live Hub",
+    "name": "ZABAL",
     "short_name": "ZABAL",
-    "description": "Community-driven voting platform for ZABAL's stream direction. Vote daily on Studio, Market, Social, or Battle mode.",
+    "description": "ZABAL is getting ready for ZABAL Gamez Season 2. Subscribe to The ZAO Newsletter for updates.",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",

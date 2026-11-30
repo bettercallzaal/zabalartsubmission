@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { MiniAppReady } from '@/components/MiniAppReady';
 
 export const metadata: Metadata = {
-  title: 'ZABAL',
-  description: 'Vote on ZAO Direction',
+  title: 'ZABAL | ZABAL Gamez Season 2',
+  description:
+    'ZABAL is getting ready for ZABAL Gamez Season 2. Subscribe to The ZAO Newsletter for updates.',
 };
 
 export default function RootLayout({
