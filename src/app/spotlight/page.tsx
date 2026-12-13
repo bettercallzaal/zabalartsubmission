@@ -19,9 +19,15 @@ const spotlightEmbed = JSON.stringify({
   },
 });
 
+const spotlightTitle = 'ZABAL Spotlight - Member of the Week';
+const spotlightDescription = 'Nominate and vote for ZAO members who shipped the most this week.';
+
 export const metadata: Metadata = {
-  title: 'ZABAL Spotlight - Member of the Week',
-  description: 'Nominate and vote for ZAO members who shipped the most this week.',
+  title: spotlightTitle,
+  description: spotlightDescription,
+  alternates: { canonical: '/spotlight' },
+  openGraph: { title: spotlightTitle, description: spotlightDescription, url: '/spotlight', images: ['/og'] },
+  twitter: { card: 'summary_large_image', title: spotlightTitle, description: spotlightDescription, images: ['/og'] },
   other: {
     'fc:miniapp': spotlightEmbed,
     'fc:frame': spotlightEmbed,
@@ -127,7 +133,7 @@ export default async function ZabalSpotlightPage() {
               {winners.length === 0 && (
                 <tr>
                   <td colSpan={4} style={{ padding: '1.5rem', textAlign: 'center', color: '#a0a0a0' }}>
-                    No spotlight winners yet. First one drops next Sunday.
+                    No spotlight winners yet.
                   </td>
                 </tr>
               )}

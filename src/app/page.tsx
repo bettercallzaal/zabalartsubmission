@@ -21,6 +21,7 @@ const miniappEmbed = JSON.stringify({
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: '/' },
   openGraph: {
     title,
     description,
@@ -109,7 +110,7 @@ export default function ZabalPage() {
             <a href="https://blog.thezao.com" target="_blank" rel="noopener noreferrer" style={linkStyle}>
               Subscribe to The ZAO Newsletter
             </a>
-            <a href="https://warpcast.com/bettercallzaal" target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, background: 'transparent', color: '#e0ddaa', border: '1px solid rgba(224, 221, 170, 0.5)' }}>
+            <a href="https://farcaster.xyz/bettercallzaal" target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, background: 'transparent', color: '#e0ddaa', border: '1px solid rgba(224, 221, 170, 0.5)' }}>
               Follow on Farcaster
             </a>
           </div>
