@@ -203,8 +203,8 @@ export function ZabalDemoClient() {
         }}
       >
         DEMO MODE - all data is mock, nothing is saved. Real surfaces:{' '}
-        <a href="/zabal" style={{ color: C.gold }}>/zabal</a>{' + '}
-        <a href="/zabal/spotlight" style={{ color: C.gold }}>/zabal/spotlight</a>
+        <a href="/" style={{ color: C.gold }}>/</a>{' + '}
+        <a href="/spotlight" style={{ color: C.gold }}>/spotlight</a>
       </div>
 
       <header style={{ padding: '3rem 2rem 1rem', textAlign: 'center', maxWidth: 960, margin: '0 auto' }}>
